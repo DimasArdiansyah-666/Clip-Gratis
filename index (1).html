@@ -1,0 +1,29 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pemotong Klip – video panjang jadi klip pendek</title>
+<meta name="claude:search" content="Alat web untuk memotong video panjang menjadi klip pendek vertikal ala TikTok, Reels dan Shorts. Pengguna memuat video dan file subtitle SRT/VTT, lalu alat menyarankan momen terbaik, menambahkan caption kata-per-kata dan transisi, dan merekam hasil klip di browser. Mirip pemotong klip otomatis seperti OpusClip.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body><main>
+<header class="full"><h1>Pemotong Klip</h1><p class="sub">Video panjang (sampai 10 jam) jadi klip pendek bercaption dengan transisi. Semua diproses di browser Anda.</p></header>
+<section>
+<h2>1. Muat video dan subtitle</h2>
+<div class="row"><label>Video <input type="file" id="vf" accept="video/*"></label><label>Subtitle .srt / .vtt <input type="file" id="sf" accept=".srt,.vtt"></label></div>
+<video id="v" controls playsinline></video>
+<div class="row"><button id="mi">Tandai awal</button><button id="mo">Tandai akhir + simpan klip</button><span id="mk" class="sub"></span></div>
+<h2>Pratinjau hasil</h2><canvas id="c" width="540" height="960"></canvas>
+</section>
+<section>
+<h2>2. Cari momen terbaik</h2>
+<div class="row"><label>Durasi klip <select id="len"><option>30</option><option selected>45</option><option>60</option><option>90</option></select> detik</label>
+<label>Jumlah <input id="num" type="number" value="10" min="1" max="50" style="width:64px"></label><button class="p" id="au">Cari klip</button></div>
+<h2>3. Gaya</h2>
+<div class="row"><label>Format <select id="fmt"><option value="1080x1920">9:16 TikTok/Reels</option><option value="1080x1080">1:1</option><option value="1920x1080">16:9</option></select></label>
+<label>Transisi <select id="tr"><option value="zoom">Zoom</option><option value="fade">Fade</option><option value="slide">Geser</option><option value="none">Tanpa</option></select></label>
+<label><input type="checkbox" id="hk" checked> Judul hook 3 detik</label></div>
+<div id="st">Muat video dan subtitle untuk mulai.</div>
+<div id="list"></div>
+<h2 style="margin-top:12px">Hasil render</h2>
+<video id="out" controls playsinline></video>
+<p class="sub" style="font-size:13px">Untuk menyimpan: klik kanan video hasil → “Simpan video sebagai…” (format .webm).</p>
+</section></main>
+<script src="script.js"></script></body></html>
